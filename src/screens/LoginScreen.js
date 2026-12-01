@@ -191,7 +191,7 @@ export default function LoginScreen({ onLogin, onRegister }) {
           >
             <View style={styles.card}>
               <View style={styles.headerText}>
-                <Text style={styles.title}>Akuan</Text>
+                <Text style={styles.title}>Akun</Text>
                 <Text style={styles.subtitle}>Masuk ke akun anda</Text>
               </View>
 
