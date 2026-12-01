@@ -17,7 +17,7 @@ export const C = {
 };
 
 export const s = StyleSheet.create({
-    root: { flex: 1, backgroundColor: C.royalBg },
+    root: { flex: 1 },
     container: { flex: 1, padding: 24, justifyContent: 'center' },
     logoContainer: { alignItems: 'center', marginBottom: 32 },
     shieldIconWrap: { marginTop: -54, width: 150, height: 200, borderRadius: 120, backgroundColor: C.white, borderWidth: 4, borderColor: C.accentYellowHover, alignItems: 'top', justifyContent: 'center' },

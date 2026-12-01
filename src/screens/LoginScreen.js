@@ -8,6 +8,7 @@ import {
   Platform,
   ActivityIndicator,
   Image,
+  ImageBackground,
   StyleSheet,
   Animated,
   Easing,
@@ -17,6 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { auth } from "../services/auth";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
+
+const bg = require("../../assets/images/bg/login.jpeg");
 
 const THEME = {
   bg: "#eef2f7",
@@ -142,8 +145,10 @@ export default function LoginScreen({ onLogin, onRegister }) {
   }, []);
 
   return (
-    <SafeAreaView style={styles.root}>
-      <KeyboardAvoidingView
+    <ImageBackground source={bg} style={styles.root}>
+      <SafeAreaView style={styles.safeArea}>
+        
+        <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
         keyboardVerticalOffset={0}
@@ -269,18 +274,21 @@ export default function LoginScreen({ onLogin, onRegister }) {
           </Animated.View>
 
           <View style={styles.footer}>
-            <Text style={styles.footerText}>apiSEC Admin</Text>
+            <Text style={styles.footerText}>created by sajakcodingan | v1.0.1</Text>
           </View>
         </Animated.ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: THEME.bg,
+  },
+  safeArea: {
+    flex: 1,
   },
   container: {
     flex: 1,
@@ -329,9 +337,9 @@ const styles = StyleSheet.create({
   },
   cardWrap: { width: "100%", maxWidth: 420 },
   card: {
-    backgroundColor: THEME.card,
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
     borderRadius: 26,
-    padding: 24,
+    padding: 40,
     ...SHADOWS.deep,
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.8)",
@@ -430,7 +438,7 @@ const styles = StyleSheet.create({
   secondaryBtn: {
     backgroundColor: THEME.primaryYellow,
     borderWidth: 2,
-    borderColor: THEME.primaryBlue,
+    borderColor: "white",
     borderRadius: 16,
     paddingVertical: 16,
     alignItems: "center",
@@ -446,7 +454,7 @@ const styles = StyleSheet.create({
   footerText: {
     fontSize: 11,
     fontWeight: "700",
-    color: THEME.textMuted,
+    color: "white",
     letterSpacing: 0.8,
   },
 });

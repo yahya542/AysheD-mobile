@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
   RefreshControl,
   Image,
+  ImageBackground,
   StyleSheet,
   Animated,
   Easing,
@@ -21,6 +22,8 @@ import * as ScreenOrientation from "expo-screen-orientation";
 import UfwLogs from "./Login-logs";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
+
+const bg = require("../../assets/images/bg/dsbrd.jpeg");
 
 const THEME = {
   bg: "#e8ecf1",
@@ -648,8 +651,10 @@ export default function AdminDashboard({ user, onLogout }) {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <Animated.View style={styles.backgroundDecor} />
+    <ImageBackground source={bg} style={styles.root}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.darkOverlay} />
+        <Animated.View style={styles.backgroundDecor} />
       {renderHeader()}
       {view === "dashboard" && (
         <ScrollView
@@ -679,14 +684,22 @@ export default function AdminDashboard({ user, onLogout }) {
           <ModalContent />
         </View>
       </Modal>
-    </SafeAreaView>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  darkOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0, 0, 0, 0.55)",
+    zIndex: 0,
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: THEME.bg,
   },
   backgroundDecor: {
     position: "absolute",
@@ -715,6 +728,7 @@ const styles = StyleSheet.create({
   headerLeft: { flex: 1 },
   headerTitle: {
     fontSize: 22,
+    marginTop:20,
     fontWeight: "900",
     color: THEME.textDark,
     letterSpacing: 0.2,
@@ -757,15 +771,16 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingBottom: 28,
     zIndex: 1,
+   
   },
   mainCard: {
-    backgroundColor: THEME.card,
+    backgroundColor: "rgba(255, 255, 255, 0.85)",
     borderRadius: 22,
     padding: 18,
     marginBottom: 16,
     ...SHADOWS.deep,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.5)",
+    borderColor: "gold",
   },
   cardHeader: {
     flexDirection: "row",
