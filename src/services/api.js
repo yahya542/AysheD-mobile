@@ -1,28 +1,23 @@
-// 2. Ambil variabel dari .env (Wajib EXPO_PUBLIC_ jika menggunakan Expo)
-// Jika Anda pakai React Native CLI biasa, ganti menjadi: process.env.ip atau import dari '@env'
-const ip = process.env.EXPO_PUBLIC_ip || process.env.ip;
-const port = process.env.EXPO_PUBLIC_port || process.env.port;
+// Base URL configuration for dev/prod.
+// Expo: set EXPO_PUBLIC_ip and EXPO_PUBLIC_port in mobile/.env (no spaces around '=').
+const ip = (process.env.EXPO_PUBLIC_ip || process.env.ip || '').trim();
+const port = (process.env.EXPO_PUBLIC_port || process.env.port || '').trim();
 
-if (!ip || !port) {
-  console.error('[API] IP atau port tidak terdefinisi. Periksa file .env');
+if (__DEV__ && (!ip || !port)) {
+  console.warn('[API] IP atau port tidak terdefinisi. Periksa file .env');
 }
 
-// 3. Perbaikan APISEC_BASE_URL (Wajib menggunakan BACKTICK ` bukan SINGLE QUOTE ')
 const APISEC_BASE_URL = __DEV__
-  ? `http://${ip}:${port}/` 
-  : 'https://voting-duta.biz.id'; // URL untuk Production jika tidak sedang __DEV__
+  ? `http://${ip}:${port}/`
+  : 'https://voting-duta.biz.id';
 
-// 4. Tambahkan definisi APIBE_BASE_URL yang kurang agar tidak error saat di-export
-const APIBE_BASE_URL = APISEC_BASE_URL; 
-
-
-// --- SISA KODE REQUEST & API ANDA TETAP SAMA ---
+const APIBE_BASE_URL = APISEC_BASE_URL;
 
 async function request(baseUrl, path, options = {}) {
-  // Jika path diawali dengan '/', hapus '/' agar tidak double saat digabung dengan baseUrl yang sudah punya '/'
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  const url = `${baseUrl}${cleanPath}`;
-  
+  const url = `${cleanBase}${cleanPath}`;
+
   const { headers: optionHeaders, ...restOptions } = options;
   const response = await fetch(url, {
     headers: {
@@ -60,8 +55,8 @@ export const authApi = {
   logout: (token) => request(APISEC_BASE_URL, 'auth/logout', { method: 'POST', headers: { Authorization: `Bearer ${token}` } }),
   loginLogs: (token) => request(APISEC_BASE_URL, 'admin/logs', { headers: { Authorization: `Bearer ${token}` } }),
   users: (token) => request(APISEC_BASE_URL, 'auth/users', { headers: { Authorization: `Bearer ${token}` } }),
-  ufwLogs: (token) => request(APISEC_BASE_URL, 'admin/logs', { headers: { Authorization: `Bearer ${token}` } }),
-  chartSummary: (token) => request(APISEC_BASE_URL.replace('/api/v1',''), '/api/charts/login-summary', { headers: { Authorization: `Bearer ${token}` } }),
+  ufwLogs: (token) => request(APISEC_BASE_URL, 'admin/ufw-logs', { headers: { Authorization: `Bearer ${token}` } }),
+  chartSummary: (token) => request(APISEC_BASE_URL, 'api/charts/login-summary', { headers: { Authorization: `Bearer ${token}` } }),
   suspendUser: (token, userId) => request(APISEC_BASE_URL, 'admin/suspend-user', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },

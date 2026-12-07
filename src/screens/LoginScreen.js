@@ -200,11 +200,11 @@ export default function LoginScreen({ onLogin, onRegister }) {
                 <Text style={styles.subtitle}>Masuk ke akun anda</Text>
               </View>
 
-              {error && (
+              {error ? (
                 <Animated.View style={[styles.errorBox, { transform: [{ translateX: errorShake }] }]}>
                   <Text style={styles.errorText}>{error}</Text>
                 </Animated.View>
-              )}
+              ) : null}
 
               <View style={styles.field}>
                 <Text style={styles.label}>Email</Text>
@@ -217,7 +217,7 @@ export default function LoginScreen({ onLogin, onRegister }) {
                     placeholderTextColor={THEME.textMuted}
                     autoCapitalize="none"
                     keyboardType="email-address"
-                    autoCompleteType="email"
+                    autoComplete="email"
                   />
                 </View>
               </View>
@@ -232,7 +232,9 @@ export default function LoginScreen({ onLogin, onRegister }) {
                     placeholder="••••••••"
                     placeholderTextColor={THEME.textMuted}
                     secureTextEntry
-                    autoCompleteType="password"
+                    autoComplete="current-password"
+                    autoCapitalize="none"
+                    spellCheck={false}
                   />
                 </View>
               </View>

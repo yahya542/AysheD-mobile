@@ -104,7 +104,7 @@ const animate = (anim, toValue, duration = 150) => {
 };
 
 export default function AdminDashboard({ user, onLogout }) {
-  const email = user?.identifier || "admin";
+  const email = user?.email || user?.identifier || "admin";
 
   const [view, setView] = useState("dashboard");
   const [suspendModalVisible, setSuspendModalVisible] = useState(false);

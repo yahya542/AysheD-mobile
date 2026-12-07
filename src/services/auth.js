@@ -1,12 +1,13 @@
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { authApi } from './api';
 
 const TOKEN_KEY = 'ayshed_access_token';
 const USER_KEY = 'ayshed_user';
 
-// Gunakan AsyncStorage untuk development (Expo Go), SecureStore untuk production build
-const USE_SECURE_STORE = false;
+// Use SecureStore on native; fall back to AsyncStorage on web where SecureStore is unavailable.
+const USE_SECURE_STORE = Platform.OS !== 'web';
 
 async function getToken() {
   if (USE_SECURE_STORE) {
@@ -66,9 +67,15 @@ async function login({ email, password }) {
   return user;
 }
 
-async function register({ email, password }) {
-  const data = await authApi.register({ email, password });
-  return data;
+async function register(payload) {
+  const body = {
+    email: payload.email,
+    password: payload.password,
+    full_name: payload.full_name ?? null,
+    birth_place: payload.birth_place ?? null,
+    birth_date: payload.birth_date ?? null,
+  };
+  return authApi.register(body);
 }
 
 async function logout() {

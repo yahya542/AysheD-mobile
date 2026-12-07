@@ -6,19 +6,27 @@ import RegisterScreen from '../screens/RegisterScreen';
 import FinancialLedger from '../screens/FinancialLedger';
 import AdminDashboard from '../screens/AdminDashboard';
 
+type UserData = {
+  id?: string;
+  email?: string;
+  role?: string;
+  isActive?: boolean;
+  createdAt?: string;
+} | null;
+
 export default function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<UserData>(null);
   const [showRegister, setShowRegister] = useState(false);
 
   const handleLogout = () => {
     setUser(null);
   };
 
-  const handleLogin = (userData) => {
+  const handleLogin = (userData: UserData) => {
     if (userData) {
       setUser(userData);
     } else {
-      console.warn("Data user yang dikirim setelah login kosong!");
+      console.warn('Data user yang dikirim setelah login kosong!');
     }
   };
 
@@ -26,7 +34,7 @@ export default function App() {
     if (showRegister) {
       return (
         <SafeAreaProvider>
-          <RegisterScreen onBack={() => setShowRegister(false)} />
+          <RegisterScreen onBack={() => setShowRegister(false)} onRegister={handleLogin} />
         </SafeAreaProvider>
       );
     }
@@ -37,8 +45,7 @@ export default function App() {
     );
   }
 
-  // 2. PROTEKSI DENGAN TANDA TANYA (?.)
-  // Backend mengembalikan role "admin" untuk superadmin, "user" untuk user biasa
+  // Backend returns role "admin"/"superadmin" for admins.
   if (user?.role === 'admin' || user?.role === 'superadmin') {
     return (
       <SafeAreaProvider>
@@ -47,7 +54,6 @@ export default function App() {
     );
   }
 
-  // 3. Fallback jika bukan superadmin (Regular User)
   return (
     <SafeAreaProvider>
       <FinancialLedger user={user} onLogout={handleLogout} />
